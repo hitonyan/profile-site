@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Sakai Hitomi</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="profile-page">
+
+        <section class="profile-card">
+
+            <!-- メイン写真 -->
+            <div class="hero-photo">
+                <img src="images/main.jpg" alt="メイン写真">
+            </div>
+
+            <!-- 名前・プロフィール写真 -->
+            <div class="identity">
+                <div class="avatar">
+                    <img src="images/ profile_picture.jpg" alt="プロフィール写真">
+                </div>
+
+                <h1>Sakai Hitomi</h1>
+            </div>
+
+            <!-- 自己紹介 -->
+            <section class="about">
+                <h2>自己紹介</h2>
+
+                <p>
+                    SNSの企画・運用に携わった経験をきっかけに、現在はWebデザインやデザイン思考について学んでいます。<br>
+                    アイデアを考えるだけでなく、形にして、改善を重ねていくことを大切にしています。<br>
+                    シンプルな中にも自分らしさを取り入れながら、見る人に伝わるデザインを目指しています。
+                </p>
+            </section>
+
+            <!-- 名刺情報ボタン -->
+            <button class="contact-open" id="open-modal">
+                名刺情報をみる
+            </button>
+
+            <!-- SNS・Portfolio -->
+            <nav class="social-links">
+                <a href="#" target="_blank">SNS</a>
+                <a href="#" target="_blank">Portfolio</a>
+            </nav>
+
+            <!-- 家紋・コピーライト -->
+            <footer class="site-footer">
+                <img src="images/家紋.png" alt="家紋">
+                <small>© Sakai Hitomi</small>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <!-- 名刺情報のポップアップ -->
+    <div class="modal-backdrop" id="contact-modal">
+
+        <div class="contact-modal">
+
+            <button class="modal-x" id="close-x">×</button>
+
+            <h2>名刺情報</h2>
+
+            <dl class="contact-list">
+
+                <div>
+                    <dt>Name</dt>
+                    <dd>酒井　瞳</dd>
+                </div>
+
+                <div>
+                    <dt>Tel</dt>
+                    <dd>090-1234-5678</dd>
+                </div>
+
+                <div>
+                    <dt>Mail</dt>
+                    <dd>abc@gmail.com</dd>
+                </div>
+
+                <div>
+                    <dt>Web</dt>
+                    <dd>portfolio-hitomi.com</dd>
+                </div>
+
+            </dl>
+
+            <button class="modal-close" id="close-modal">
+                閉じる
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

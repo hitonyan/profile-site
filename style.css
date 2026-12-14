@@ -1,0 +1,421 @@
+/* =========================
+   基本設定
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #111;
+    background-image: url("images/Backimage.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "Jost", "Noto Sans JP", sans-serif;
+}
+
+button, a {
+    font: inherit;
+}
+
+/* =========================
+   プロフィール画面
+========================= */
+
+.profile-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 620px;
+    min-height: 900px;
+    padding: 30px 28px 24px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+/* メイン写真 */
+
+.hero-photo {
+    width: 100%;
+    height: 200px;
+    border: 1px solid #222;
+    overflow: hidden;
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    transform: scale(1.15);
+}
+
+/* 名前・プロフィール写真 */
+
+.identity {
+    min-height: 96px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-left: 110px;
+}
+
+.avatar {
+    width: 104px;
+    height: 104px;
+    position: absolute;
+    left: 18px;
+    top: -38px;
+    border: 1px solid #222;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.3);
+    object-position: center 90%;
+}
+
+.identity h1 {
+    margin: 0;
+    font-size: 43px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+/* 自己紹介 */
+
+.about {
+    margin-top: 22px;
+}
+
+.about h2 {
+    margin: 0 0 12px;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.about p {
+    margin: 0;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* 名刺情報ボタン */
+
+.contact-open {
+    padding: 14px 32px;
+    background: rgba(72, 91, 119, 0.72);
+    border: 1px solid rgba(190, 205, 225, 0.8);
+    border-radius: 30px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(15, 30, 55, 0.15);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.contact-open:hover {
+    background: rgba(89, 108, 134, 0.9);
+    box-shadow: 0 6px 20px rgba(15, 30, 55, 0.22);
+    transform: translateY(-2px);
+}
+
+/* SNS・Portfolio */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 38px;
+}
+
+.social-links a {
+    min-width: 138px;
+    padding: 13px 22px;
+    border: 1px solid #c9c9c9;
+    border-radius: 999px;
+    color: #111;
+    text-align: center;
+    text-decoration: none;
+    font-size: 21px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    border-color: #111;
+    background: #f7f7f7;
+}
+
+/* 家紋・コピーライト */
+
+.site-footer {
+    margin-top: auto;
+    padding-top: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.site-footer img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.site-footer small {
+    font-size: 10px;
+}
+
+/* =========================
+   名刺情報ポップアップ
+========================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.58);
+}
+
+.modal-backdrop.active {
+    display: flex;
+}
+
+.contact-modal {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 28px 34px 24px;
+    border-radius: 24px;
+    background: rgba(25, 45, 75, 0.94);
+    border: 1px solid rgba(190, 205, 225, 0.5);
+    box-shadow: 0 15px 40px rgba(10, 25, 50, 0.3);
+    backdrop-filter: blur(12px);
+    color: #fff;
+}
+
+.contact-modal h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 25px;
+}
+
+/* 右上の× */
+
+.modal-x {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* 名刺情報 */
+
+.contact-list {
+    margin: 0;
+}
+
+.contact-list div {
+    padding: 10px 2px 12px;
+    border-bottom: 1px solid #c9c9c9;
+}
+
+.contact-list dt {
+    margin-bottom: 2px;
+    font-size: 14px;
+}
+
+.contact-list dd {
+    margin: 0 0 0 22px;
+    font-size: 19px;
+}
+
+/* 閉じるボタン */
+
+.modal-close {
+    display: block;
+    margin: 26px auto 0;
+    padding: 8px 24px;
+    border: none;
+    background: transparent;
+    color: #faf9f9;
+    cursor: pointer;
+}
+
+/* =========================
+   PC表示
+========================= */
+
+@media (min-width: 768px) {
+
+    .profile-card {
+        min-height: 900px;
+        padding: 38px;
+    }
+
+    .about {
+        margin-top: 26px;
+    }
+
+    .about p {
+        font-size: 13px;
+    }
+
+    .contact-open {
+        margin-top: 34px;
+    }
+
+    .social-links {
+        margin-top: 42px;
+    }
+}
+
+/* =========================
+   スマートフォン表示
+========================= */
+
+@media (max-width: 480px) {
+
+    .profile-page {
+        padding: 0;
+    }
+
+    .profile-card {
+        min-height: 100vh;
+        padding: 20px 18px 22px;
+    }
+
+    .hero-photo {
+        height: 34vw;
+        min-height: 125px;
+    }
+
+    .identity {
+    min-height: 100px;
+    padding: 60px 0 10px;
+    justify-content: center;
+}
+
+    .identity h1 {
+    font-size: clamp(32px, 9vw, 40px);
+    text-align: center;
+}
+
+    .avatar {
+        width: 82px;
+        height: 82px;
+        left: 10px;
+        top: -29px;
+    }
+
+    .about {
+        margin-top: 18px;
+    }
+
+    .about h2 {
+        font-size: 17px;
+        margin-bottom: 9px;
+    }
+
+    .about p {
+        font-size: 11px;
+        line-height: 1.9;
+    }
+
+    .contact-open {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 25px;
+        font-size: 19px;
+    }
+
+    .social-links {
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .social-links a {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 18px;
+    }
+
+    .site-footer {
+        padding-top: 35px;
+    }
+
+    .contact-modal {
+        padding: 26px 24px 20px;
+    }
+
+    .contact-modal h2 {
+        font-size: 23px;
+    }
+
+    .contact-list dd {
+        font-size: 17px;
+        margin-left: 14px;
+    }
+}
+
+.identity {
+    min-height: 110px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 0 10px;
+}
+
+.avatar {
+    width: 104px;
+    height: 104px;
+    position: absolute;
+    left: 18px;
+    top: -38px;
+    border: 1px solid #222;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+}
+
+.identity h1 {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
